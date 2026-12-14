@@ -8,7 +8,7 @@
 <meta property="og:title" content="Kebab Anomalies"><meta property="og:description" content="Sirve kebabs. Detecta a los monstruos. Sobrevive hasta las seis."><meta property="og:image" content="og.jpg"><meta property="og:type" content="website">
 <meta name="repo" content="https://github.com/ssorynx-spec/Kebab-anomalies">
 <meta name="theme-color" content="#050203">
-<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="/manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kebab Anomalies"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#050203;--bg2:#0d0809;--red:#e0283a;--red2:#7a1630;--amb:#ffb347;--tx:#e9ddd0;--mu:#8d8078;--ln:rgba(224,40,58,.28)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -72,7 +72,7 @@ footer{padding:50px 0 80px;border-top:1px solid var(--ln);text-align:center;colo
 <h1>KEBAB<span>ANOMALIES</span></h1>
 <p class="lead">Turno de noche en una kebabería española. Sirve a los clientes del barrio, vigila las cámaras y aprende a distinguir a quien no es humano. Hasta las seis de la mañana, nadie sale de aquí.</p>
 <div class="cta"><a class="btn pulse" href="#descargas">⬇ Descargar</a><a class="btn ghost" href="play">▶ Jugar en el navegador</a><a class="btn ghost" id="tkBtn" href="https://www.tiktok.com/@kebab.anomalies6" target="_blank" rel="noopener">♪ @kebab.anomalies6</a></div>
-<div class="badges"><span>Terror psicológico</span><span>3D · Primera persona</span><span>Android · Windows · Web</span><span>4 finales</span></div></div>
+<div class="badges"><span>Terror psicológico</span><span>3D · Primera persona</span><span>Android · iPhone · Windows · Web</span><span>4 finales</span></div></div>
 <div class="cover"><img src="cover.jpg" alt="Kebab Anomalies: criatura sonriente en la cámara de la fachada" width="1254" height="1254"></div>
 </div></header>
 
@@ -124,9 +124,10 @@ footer{padding:50px 0 80px;border-top:1px solid var(--ln);text-align:center;colo
 <section id="descargas"><div class="wrap rv"><div class="eyebrow">Instalación</div><h2>Descarga <em>Kebab Anomalies</em></h2><p class="sub">Elige tu dispositivo. Las versiones de Android y Windows se generan automáticamente en GitHub Releases.</p>
 <div class="dl">
 <div class="dlc"><div class="ic">🤖</div><h3>Android</h3><a class="btn" data-a="Kebab-Anomalies.apk">⬇ Descargar APK</a><ul><li>Android 8.0 o superior</li><li>Modo horizontal · pantalla completa</li></ul><small>Instalar: abre el APK y permite «orígenes desconocidos» para tu navegador o gestor de archivos.</small></div>
+<div class="dlc"><div class="ic">📱</div><h3>iPhone / iPad</h3><button class="btn" id="iosInstallBtn" type="button">＋ Instalar en iPhone</button><ul><li>iOS / iPadOS 16.4 o superior recomendado</li><li>Icono y nombre en la pantalla de inicio</li><li>Se abre como una aplicación</li></ul><small>Abre esta web en Safari, pulsa Compartir y selecciona «Añadir a pantalla de inicio».</small></div>
 <div class="dlc"><div class="ic">🪟</div><h3>Windows</h3><a class="btn" data-a="Kebab-Anomalies-Setup.exe">⬇ Instalador .exe</a><a class="btn ghost" data-a="Kebab-Anomalies-Portable.exe" style="font-size:14px;padding:10px 18px">Versión portable</a><ul><li>Windows 10 / 11 · 64 bits</li><li>Teclado y ratón</li></ul><small>Si SmartScreen avisa, pulsa «Más información» → «Ejecutar de todas formas».</small></div>
 <div class="dlc"><div class="ic">🌐</div><h3>Navegador</h3><a class="btn" href="play">▶ Jugar ahora</a><ul><li>Chrome, Edge, Firefox, Safari</li><li>Sin instalar nada</li></ul><small>Requiere WebGL. Mejor con auriculares y en pantalla completa.</small></div></div>
-<p class="sub" style="margin:26px 0 0;font-size:13px">Todas las descargas: <a id="relLink" href="#" style="color:var(--red)">GitHub Releases</a></p></div></section>
+<p class="sub" style="margin:26px 0 0;font-size:13px">En iPhone se añade la versión web a la pantalla de inicio desde Safari. No requiere App Store. Todas las descargas: <a id="relLink" href="#" style="color:var(--red)">GitHub Releases</a></p></div></section>
 
 <section id="inspiracion"><div class="wrap rv"><div class="eyebrow">Referencias</div><h2>Inspirado <em>en…</em></h2><p class="sub">Kebab Anomalies mezcla la vigilancia y el miedo de los juegos de cámaras con el dilema de decidir quién pasa. Es un homenaje, no está afiliado a ninguna de estas obras.</p>
 <div class="grid g3">
@@ -146,12 +147,15 @@ footer{padding:50px 0 80px;border-top:1px solid var(--ln);text-align:center;colo
 <details><summary>El juego va lento, ¿qué hago?</summary><p>Baja la calidad gráfica en Ajustes. El juego ajusta la resolución automáticamente, pero en móviles antiguos conviene usar la calidad mínima.</p></details>
 <details><summary>¿Es apto para todos los públicos?</summary><p>Es un juego de terror psicológico con sustos y ambientación inquietante. No recomendado para menores sensibles.</p></details></div></section>
 
+<div id="iosHelp" role="dialog" aria-modal="true" aria-labelledby="iosHelpTitle" hidden style="position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.88);padding:22px;display:none;align-items:center;justify-content:center"><div style="width:min(480px,100%);background:#10090b;border:1px solid #e0283a;padding:26px;box-shadow:0 0 40px rgba(224,40,58,.3)"><div class="eyebrow">INSTALACIÓN EN IPHONE</div><h2 id="iosHelpTitle" style="font-size:30px">Añadir a inicio</h2><p style="color:#d6c6b8;margin:14px 0">1. Abre <b>kebab-anomalies-games.vercel.app</b> en Safari.<br>2. Pulsa el botón <b>Compartir</b> (cuadrado con flecha hacia arriba).<br>3. Selecciona <b>“Añadir a pantalla de inicio”</b>.<br>4. Deja el nombre <b>Kebab Anomalies</b> y pulsa <b>Añadir</b>.</p><p style="color:#b3a79c;font-size:13px;margin-bottom:18px">Si no aparece la opción, comprueba que estás usando Safari y no un navegador integrado dentro de otra aplicación.</p><button class="btn" id="iosHelpClose" type="button">Entendido</button></div></div>
 <footer><div class="wrap"><b>KEBAB ANOMALIES</b><p style="margin-top:8px">© <span id="yr"></span> Kebab Anomalies · Juego de terror psicológico independiente</p><p style="margin-top:6px"><a href="https://www.tiktok.com/@kebab.anomalies6" target="_blank" rel="noopener">TikTok</a> · <a id="repoLink" href="#">GitHub</a></p></div></footer>
 
 <script>
 (()=>{const h=location.hostname,p=location.pathname.split('/')[1];let repo='https://github.com/ssorynx-spec/Kebab-anomalies';{const m=document.querySelector('meta[name=repo]');if(m&&m.content)repo=m.content}if(h.endsWith('.github.io'))repo='https://github.com/'+h.split('.')[0]+'/'+(p||h);
 document.querySelectorAll('[data-a]').forEach(a=>{const file=a.dataset.a;const tag=file.endsWith('.apk')?'android-latest':'windows-latest';a.href=repo+'/releases/download/'+tag+'/'+encodeURIComponent(file)});
 document.getElementById('relLink').href=repo+'/releases';document.getElementById('repoLink').href=repo;document.getElementById('yr').textContent=new Date().getFullYear();
+const help=document.getElementById('iosHelp');const showHelp=()=>{help.hidden=false;help.style.display='flex'};document.getElementById('iosInstallBtn').addEventListener('click',showHelp);document.getElementById('iosHelpClose').addEventListener('click',()=>{help.style.display='none';help.hidden=true});help.addEventListener('click',e=>{if(e.target===help){help.style.display='none';help.hidden=true}});
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e))})();
 </script>
