@@ -1,0 +1,9 @@
+{
+  "buildCommand": "mkdir -p public/play && cp index.html public/ && cp -r assets public/assets && cp game/index.html game/three.min.js public/play/",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/play/three.min.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}

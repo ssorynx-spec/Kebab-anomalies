@@ -1,0 +1,6 @@
+node_modules/
+dist/
+android-app/android/
+android-app/www/
+android-app/node_modules/
+public/
