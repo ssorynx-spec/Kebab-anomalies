@@ -1,0 +1,14 @@
+{
+  "name": "kebab-anomalies-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kebab Anomalies Android app",
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "6.2.1"
+  }
+}
