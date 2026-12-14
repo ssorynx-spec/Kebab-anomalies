@@ -60,10 +60,8 @@ jobs:
               raise SystemExit("Could not locate MainActivity in AndroidManifest.xml")
           manifest.write_text(updated)
           java = next(Path("android/app/src/main/java").rglob("MainActivity.java"))
-          original = java.read_text()
-          package_line = next((line for line in original.splitlines() if line.startswith("package ")), None)
-          if not package_line:
-              raise SystemExit("Could not read MainActivity package")
+          package_dir = java.parent.relative_to(Path("android/app/src/main/java"))
+          package_line = "package " + ".".join(package_dir.parts) + ";"
           java.write_text(package_line + """
           
           import android.graphics.Color;
