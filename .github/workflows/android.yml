@@ -61,10 +61,10 @@ jobs:
           manifest.write_text(updated)
           java = next(Path("android/app/src/main/java").rglob("MainActivity.java"))
           original = java.read_text()
-          package = re.search(r"^package\\s+[^;]+;", original, re.M)
-          if not package:
+          package_line = next((line for line in original.splitlines() if line.startswith("package ")), None)
+          if not package_line:
               raise SystemExit("Could not read MainActivity package")
-          java.write_text(package.group(0) + """
+          java.write_text(package_line + """
           
           import android.graphics.Color;
           import android.os.Build;
