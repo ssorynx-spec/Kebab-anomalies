@@ -150,7 +150,7 @@ footer{padding:50px 0 80px;border-top:1px solid var(--ln);text-align:center;colo
 
 <script>
 (()=>{const h=location.hostname,p=location.pathname.split('/')[1];let repo='https://github.com/ssorynx-spec/Kebab-anomalies';{const m=document.querySelector('meta[name=repo]');if(m&&m.content)repo=m.content}if(h.endsWith('.github.io'))repo='https://github.com/'+h.split('.')[0]+'/'+(p||h);
-document.querySelectorAll('[data-a]').forEach(a=>a.href=repo+'/releases/latest/download/'+a.dataset.a);
+document.querySelectorAll('[data-a]').forEach(a=>{const file=a.dataset.a;const tag=file.endsWith('.apk')?'android-latest':'windows-latest';a.href=repo+'/releases/download/'+tag+'/'+encodeURIComponent(file)});
 document.getElementById('relLink').href=repo+'/releases';document.getElementById('repoLink').href=repo;document.getElementById('yr').textContent=new Date().getFullYear();
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e))})();
