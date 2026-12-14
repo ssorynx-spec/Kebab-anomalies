@@ -43,3 +43,16 @@ jobs:
             dist/*Setup.exe
             dist/*Portable.exe
           if-no-files-found: error
+      - name: Publish Windows downloads
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Kebab Anomalies — Windows
+          files: |
+            dist/Kebab-Anomalies-Setup.exe
+            dist/Kebab-Anomalies-Portable.exe
+          overwrite_files: true
+          make_latest: false
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
