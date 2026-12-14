@@ -1,0 +1,73 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "play.html"
+      - "cover.jpg"
+      - "icon-192.png"
+      - "favicon.ico"
+      - ".github/workflows/android.yml"
+      - "android-app/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Prepare game and app assets
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          mkdir -p android-app/www android-app/assets
+          cp play.html android-app/www/index.html
+          cp favicon.ico android-app/www/favicon.ico
+          magick cover.jpg -resize 1024x1024^ -gravity center -extent 1024x1024 android-app/assets/icon.png
+          magick cover.jpg -resize 2732x2732^ -gravity center -extent 2732x2732 android-app/assets/splash.png
+      - name: Install Capacitor dependencies
+        working-directory: android-app
+        run: npm install --no-audit --no-fund
+      - name: Generate Android project and branded icons
+        working-directory: android-app
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor "#000000" --splashBackgroundColor "#000000"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          pattern = r'(<activity\b[^>]*android:name="[^"]*MainActivity"[^>]*)(>)'
+          def set_landscape(match):
+              tag = match.group(1)
+              if "android:screenOrientation=" not in tag:
+                  tag += ' android:screenOrientation="sensorLandscape"'
+              return tag + match.group(2)
+          updated, count = re.subn(pattern, set_landscape, source, count=1)
+          if count != 1:
+              raise SystemExit("Could not locate MainActivity in AndroidManifest.xml")
+          manifest.write_text(updated)
+          PY
+          npx cap sync android
+      - name: Build APK
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kebab-Anomalies-APK
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
