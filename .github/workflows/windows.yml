@@ -1,0 +1,45 @@
+name: Build Windows desktop app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "play.html"
+      - "cover.jpg"
+      - "package.json"
+      - "electron/**"
+      - ".github/workflows/windows.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install ImageMagick
+        shell: pwsh
+        run: choco install imagemagick --yes --no-progress
+      - name: Generate desktop icon
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force electron | Out-Null
+          magick cover.jpg -resize 512x512^ -gravity center -extent 512x512 electron/icon.png
+          magick electron/icon.png -define icon:auto-resize=256,128,64,48,32,16 electron/icon.ico
+          if (!(Test-Path electron/icon.ico)) { throw "Windows icon was not generated" }
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build installer and portable
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kebab-Anomalies-Windows
+          path: |
+            dist/*Setup.exe
+            dist/*Portable.exe
+          if-no-files-found: error
