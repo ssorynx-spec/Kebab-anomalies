@@ -1,0 +1,38 @@
+{
+  "name": "kebab-anomalies",
+  "productName": "Kebab Anomalies",
+  "version": "1.0.0",
+  "description": "Kebab Anomalies - juego de terror psicológico en una kebabería de madrugada",
+  "main": "electron/main.js",
+  "author": "Kebab Anomalies",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.kebabanomalies.game",
+    "productName": "Kebab Anomalies",
+    "directories": { "output": "dist" },
+    "files": ["electron/**", "play.html", "favicon.ico"],
+    "win": {
+      "icon": "electron/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Kebab Anomalies",
+      "artifactName": "Kebab-Anomalies-Setup.exe"
+    },
+    "portable": { "artifactName": "Kebab-Anomalies-Portable.exe" }
+  }
+}
