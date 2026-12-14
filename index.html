@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kebab Anomalies · Juego de terror psicológico</title>
+<meta name="description" content="Kebab Anomalies: terror psicológico en 3D. Atiende la kebabería de madrugada, vigila las cámaras y descubre quién no es humano. Descarga para Android y Windows o juega en el navegador.">
+<meta property="og:title" content="Kebab Anomalies"><meta property="og:description" content="Sirve kebabs. Detecta a los monstruos. Sobrevive hasta las seis."><meta property="og:image" content="og.jpg"><meta property="og:type" content="website">
+<meta name="repo" content="https://github.com/ssorynx-spec/Kebab-anomalies">
+<meta name="theme-color" content="#050203">
+<link rel="icon" href="favicon.ico"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#050203;--bg2:#0d0809;--red:#e0283a;--red2:#7a1630;--amb:#ffb347;--tx:#e9ddd0;--mu:#8d8078;--ln:rgba(224,40,58,.28)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75))}
+a{color:inherit}h1,h2,h3{font-family:Impact,'Arial Narrow Bold','Arial Black',sans-serif;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1120px,92vw);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(5,2,3,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}nav .lg{font:400 20px Impact,sans-serif;letter-spacing:.1em;color:var(--red);text-shadow:0 0 12px rgba(224,40,58,.7);display:flex;align-items:center;gap:10px;text-decoration:none}nav .lg img{width:30px;height:30px;border-radius:4px}
+nav ul{display:flex;gap:4px;list-style:none;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav li a{display:block;padding:8px 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--mu);transition:.2s}nav li a:hover{color:var(--tx);text-shadow:0 0 8px var(--red)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid var(--red);background:linear-gradient(180deg,rgba(224,40,58,.22),rgba(122,22,48,.35));color:#fff;text-decoration:none;font:400 17px Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s;box-shadow:0 0 20px rgba(224,40,58,.25)}
+.btn:hover{background:var(--red);box-shadow:0 0 34px rgba(224,40,58,.65);transform:translateY(-2px)}.btn.ghost{background:transparent;border-color:#554a48;box-shadow:none}.btn.ghost:hover{border-color:var(--red);background:rgba(224,40,58,.12)}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:100px 0 60px;background:radial-gradient(ellipse at 70% 40%,rgba(224,80,20,.22),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.rec{display:inline-flex;align-items:center;gap:8px;font:600 12px 'Courier New',monospace;letter-spacing:.3em;color:#c9a;margin-bottom:14px}.rec i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:bl 1.3s infinite}@keyframes bl{50%{opacity:.15}}
+.hero h1{font-size:clamp(54px,11vw,128px);line-height:.92;color:#ff4152;text-shadow:0 0 6px #ff7080,0 0 22px #e0283a,0 0 60px rgba(224,40,58,.6);animation:fl 6s infinite}
+.hero h1 span{display:block;font:600 clamp(18px,3.4vw,34px) system-ui,sans-serif;letter-spacing:.55em;margin-top:8px;color:#ff9aa4;text-shadow:0 0 14px #e0283a}
+@keyframes fl{0%,92%,100%{opacity:1}93%{opacity:.5;transform:translateX(-2px)}94%{opacity:1}96%{opacity:.65;transform:translateX(3px)}}
+.hero p.lead{font-size:clamp(17px,2.1vw,21px);color:#d6c6b8;margin:22px 0 28px;max-width:34em}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.cover{position:relative;border:1px solid var(--ln);box-shadow:0 0 60px rgba(224,40,58,.3),0 30px 80px #000;transform:rotate(1.2deg);transition:.4s}.cover:hover{transform:rotate(0) scale(1.02)}.cover img{display:block;width:100%;height:auto}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.badges span{font:600 11px 'Courier New',monospace;letter-spacing:.18em;padding:5px 11px;border:1px solid #3a2f2d;color:var(--mu);text-transform:uppercase}
+section{padding:90px 0;position:relative}section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.eyebrow{font:600 12px 'Courier New',monospace;letter-spacing:.4em;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(34px,6vw,60px);line-height:1;margin-bottom:18px}h2 em{font-style:normal;color:var(--red);text-shadow:0 0 18px rgba(224,40,58,.6)}
+.sub{color:var(--mu);max-width:44em;margin-bottom:40px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;padding:24px;background:linear-gradient(160deg,rgba(20,12,13,.9),rgba(8,5,6,.95));border:1px solid #2a1e20;transition:.25s}.card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 12px 40px rgba(224,40,58,.15)}
+.card::before,.card::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--red)}.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card h3{font-size:22px;margin:8px 0 6px;color:#fff}.card p{color:#b3a79c;font-size:15px}.ic{font-size:30px;filter:drop-shadow(0 0 10px var(--red))}
+.hudm{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.clk{width:230px;padding:12px 16px;background:linear-gradient(160deg,rgba(14,10,10,.9),rgba(4,3,4,.95));border:1px solid var(--ln);position:relative;font-family:'Courier New',monospace}
+.clk .hl{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.32em;color:#9b6a6e}.clk .hl em{font-style:normal;color:var(--red)}.clk .tm{font-size:36px;font-weight:700;color:#f3e9d8;text-shadow:0 0 10px rgba(255,60,70,.55)}
+.clk .mo{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.09);margin-top:5px;padding-top:6px}.clk .mo small{font-size:9px;letter-spacing:.28em;color:#7f8d84}.clk .mo b{color:#ffd24a;font-size:22px;text-shadow:0 0 8px rgba(255,170,0,.4)}
+.clk .pb{height:3px;margin-top:8px;background:rgba(255,255,255,.1)}.clk .pb u{display:block;width:46%;height:100%;background:linear-gradient(90deg,var(--red2),var(--red))}
+.tk{width:250px;color:#2a2116;background:linear-gradient(180deg,#eae1c9,#d8cdb0);font-family:'Courier New',monospace;font-size:13px;box-shadow:0 10px 30px #000;transform:rotate(1.5deg)}
+.tk .th{display:flex;justify-content:space-between;padding:7px 10px;background:#1a1410;color:#eae1c9;letter-spacing:.18em;font-size:11px}.tk .th span{color:#ffd24a}.tk .ts{padding:6px 10px;border-bottom:1px dashed rgba(42,33,22,.45);font-size:10px;letter-spacing:.2em}.tk .ts b{color:#9c1424;font-size:15px}
+.tk ul{list-style:none;padding:6px 10px 12px}.tk li{display:flex;gap:7px}.tk li::before{content:"";width:9px;height:9px;margin-top:4px;border:1.5px solid #2a2116;flex:none}.tk li.d{text-decoration:line-through;opacity:.5}
+.bn{margin-top:26px;padding:9px 22px;text-align:center;background:linear-gradient(90deg,rgba(8,4,5,.5),rgba(8,4,5,.92) 20%,rgba(8,4,5,.92) 80%,rgba(8,4,5,.5));border-left:3px solid var(--red);border-right:3px solid var(--red);font:600 14px 'Courier New',monospace;letter-spacing:.05em}
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}.tabs button{padding:11px 22px;background:transparent;border:1px solid #3a2f2d;color:var(--mu);font:400 16px Impact,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}.tabs button.on,.tabs button:hover{border-color:var(--red);color:#fff;background:rgba(224,40,58,.16)}
+.pane{display:none}.pane.on{display:block}.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.k{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#0d0809;border:1px solid #2a1e20}
+kbd{min-width:38px;text-align:center;padding:6px 10px;font:700 14px 'Courier New',monospace;color:#fff;background:linear-gradient(180deg,#2a2224,#120d0e);border:1px solid #4a3c3e;border-bottom-width:3px;border-radius:5px}.k span{color:#b3a79c;font-size:15px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.dlc{padding:30px 24px;text-align:center;background:linear-gradient(170deg,rgba(24,12,14,.95),rgba(8,5,6,.98));border:1px solid #2a1e20;display:flex;flex-direction:column;gap:12px;align-items:center;transition:.25s}.dlc:hover{border-color:var(--red);box-shadow:0 0 40px rgba(224,40,58,.2)}
+.dlc .ic{font-size:46px}.dlc h3{font-size:26px}.dlc small{color:var(--mu);font-size:12px;letter-spacing:.06em}.dlc ul{list-style:none;color:#b3a79c;font-size:13px;line-height:1.8}
+.end{border:1px solid #2a1e20;padding:22px;background:#0b0708;position:relative;overflow:hidden}.end::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,var(--c),transparent 60%);opacity:.14}.end h3{color:var(--c);text-shadow:0 0 14px var(--c);position:relative;font-size:24px}.end p{color:#a89c92;font-size:14px;position:relative}.end .ic{position:relative;color:var(--c)}
+.faq details{border-bottom:1px solid #2a1e20;padding:16px 0}.faq summary{cursor:pointer;font:400 20px Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;list-style:none}.faq summary::after{content:"+";float:right;color:var(--red)}.faq details[open] summary::after{content:"–"}.faq p{color:#b3a79c;margin-top:10px}
+.tt{display:flex;align-items:center;gap:22px;padding:28px;border:1px solid var(--ln);background:linear-gradient(120deg,rgba(224,40,58,.12),rgba(0,0,0,.6));flex-wrap:wrap}.tt .ic{font-size:50px}.tt h3{font-size:30px}
+footer{padding:50px 0 80px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:13px}footer b{font:400 24px Impact,sans-serif;color:var(--red);letter-spacing:.12em}
+.pulse{animation:pu 3s infinite}@keyframes pu{50%{box-shadow:0 0 44px rgba(224,40,58,.7)}}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .wrap,.hudm{grid-template-columns:1fr}.g3,.g4,.dl{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.keys{grid-template-columns:1fr}nav ul{display:none}.cover{transform:none}.hero{padding-top:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="lg" href="#top"><img src="icon-192.png" alt="">KEBAB ANOMALIES</a>
+<ul><li><a href="#juego">El juego</a></li><li><a href="#huds">Interfaz</a></li><li><a href="#anomalias">Anomalías</a></li><li><a href="#finales">Finales</a></li><li><a href="#controles">Controles</a></li><li><a href="#descargas">Descargas</a></li><li><a href="#inspiracion">Inspiración</a></li></ul></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div><div class="rec"><i></i>REC · CAM 04 · 03:00</div>
+<h1>KEBAB<span>ANOMALIES</span></h1>
+<p class="lead">Turno de noche en una kebabería española. Sirve a los clientes del barrio, vigila las cámaras y aprende a distinguir a quien no es humano. Hasta las seis de la mañana, nadie sale de aquí.</p>
+<div class="cta"><a class="btn pulse" href="#descargas">⬇ Descargar</a><a class="btn ghost" href="play">▶ Jugar en el navegador</a><a class="btn ghost" id="tkBtn" href="https://www.tiktok.com/@kebab.anomalies6" target="_blank" rel="noopener">♪ @kebab.anomalies6</a></div>
+<div class="badges"><span>Terror psicológico</span><span>3D · Primera persona</span><span>Android · Windows · Web</span><span>4 finales</span></div></div>
+<div class="cover"><img src="cover.jpg" alt="Kebab Anomalies: criatura sonriente en la cámara de la fachada" width="1254" height="1254"></div>
+</div></header>
+
+<section id="juego"><div class="wrap rv"><div class="eyebrow">Premisa</div><h2>Sirve. Observa. <em>Sospecha.</em></h2>
+<p class="sub">Eres el nuevo empleado nocturno de un kebab de barrio. Los pedidos no paran: canis, chonis, pijos y adolescentes que salen de fiesta. Pero algunos clientes no son quienes parecen. Prepara cada kebab con tus propias manos, controla las cámaras y decide a quién servir… y a quién echar.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">🥙</div><h3>Prepara el kebab</h3><p>Corta la carne del cono giratorio con un cuchillo, extiende la tortilla, añade ensalada, echa la salsa que pide el cliente moviendo el bote y enrolla. Con cámara de cerca y animaciones.</p></div>
+<div class="card"><div class="ic">📹</div><h3>Vigila las cámaras</h3><p>El circuito cerrado enseña lo que tus ojos no ven. Reporta las anomalías antes de que te cuesten el turno… o algo peor.</p></div>
+<div class="card"><div class="ic">🌑</div><h3>Aguanta la oscuridad</h3><p>Cuando se va la luz, empiezan los pasos, las respiraciones y los arañazos cerca de ti. Quedarse quieto no siempre es buena idea.</p></div>
+<div class="card"><div class="ic">👥</div><h3>Clientes de barrio</h3><p>Chicos y chicas con sus chándales, parejas que entran juntas, pijos con el jersey en los hombros. Cada uno habla y se comporta a su manera.</p></div>
+<div class="card"><div class="ic">📜</div><h3>Lore escondido</h3><p>Notas pegadas en las paredes, llamadas a deshoras y fotos que cambian de sitio cuentan qué pasó con el empleado anterior.</p></div>
+<div class="card"><div class="ic">🎧</div><h3>Audio inmersivo</h3><p>Sonido espacial con reverberación: gotas, golpes metálicos, susurros. Mejor con auriculares.</p></div></div></div></section>
+
+<section id="huds"><div class="wrap rv"><div class="eyebrow">Interfaz del juego</div><h2>Todo lo que ves <em>en pantalla</em></h2><p class="sub">Un HUD de cámara de seguridad: reloj de turno, caja, comanda con la salsa pedida y avisos del sistema.</p>
+<div class="hudm"><div><div class="clk"><div class="hl"><span>TURNO</span><em>● REC</em></div><div class="tm">03:12</div><div class="mo"><small>CAJA</small><b>47,50€</b></div><div class="pb"><u></u></div></div>
+<div class="bn">No ha hecho ruido al entrar ni parpadea. Niégate a atender (R).</div></div>
+<div class="tk"><div class="th">COMANDA <span>#014</span></div><div class="ts">SALSA · <b>AJO</b></div><ul><li class="d">Cortar carne</li><li class="d">Tortilla</li><li>Poner la carne</li><li>Ensalada</li><li>Salsa de ajo</li><li>Enrollar</li></ul></div></div></div></section>
+
+<section id="anomalias"><div class="wrap rv"><div class="eyebrow">Archivo de anomalías</div><h2>¿Quién <em>no es humano</em>?</h2><p class="sub">Los monstruos se disfrazan de clientes. Nunca te lo dirán, pero dejan pistas. Aprende a leerlas.</p>
+<div class="grid g4">
+<div class="card"><div class="ic">👣</div><h3>Sin sombra</h3><p>Mira el suelo. Lo que no proyecta sombra no debería estar aquí.</p></div>
+<div class="card"><div class="ic">🔇</div><h3>Sin ruido</h3><p>No suena la campanilla de la puerta y sus pasos no se oyen.</p></div>
+<div class="card"><div class="ic">👁</div><h3>Sin parpadeo</h3><p>Quietos, sin respirar, con la cabeza girada siempre hacia ti.</p></div>
+<div class="card"><div class="ic">🗣</div><h3>Frases raras</h3><p>«Siempre vengo ayer.» Lo que dicen no tiene sentido… salvo para ellos.</p></div></div>
+<p class="sub" style="margin-top:34px">Hay seis tipos: ojos negros, sonrisa imposible, altísimos sin rostro, con un brazo de menos, con la cara deformada o sin piernas. Si te niegas a atenderlos, muestran su verdadera forma antes de desvanecerse.</p></div></section>
+
+<section id="finales"><div class="wrap rv"><div class="eyebrow">Cuatro destinos</div><h2>Finales</h2><p class="sub">Tus decisiones durante el turno determinan cómo termina la noche. No te contamos más.</p>
+<div class="grid g4">
+<div class="end" style="--c:#ffb347"><div class="ic">☀</div><h3>Final normal</h3><p>Sobrevives al turno sin cruzar ninguna línea.</p></div>
+<div class="end" style="--c:#b58cff"><div class="ic">◉</div><h3>Final alternativo</h3><p>Hay llamadas que es mejor no contestar.</p></div>
+<div class="end" style="--c:#ffe27a"><div class="ic">✦</div><h3>Final secreto</h3><p>Solo para quien lea todo lo que hay en las paredes.</p></div>
+<div class="end" style="--c:#ff3b57"><div class="ic">☠</div><h3>Final malo</h3><p>Hay puertas que no se abren. Y clientes a los que no se sirve.</p></div></div></div></section>
+
+<section id="controles"><div class="wrap rv"><div class="eyebrow">Cómo se juega</div><h2>Controles</h2>
+<div class="tabs" role="tablist"><button class="on" data-p="pc">🖥 PC · Windows</button><button data-p="mv">📱 Android</button></div>
+<div class="pane on" id="pc"><div class="keys">
+<div class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Moverse</span></div><div class="k"><kbd>Ratón</kbd><span>Mirar (haz clic en la pantalla para capturar el ratón)</span></div>
+<div class="k"><kbd>E</kbd><span>Interactuar, coger, servir</span></div><div class="k"><kbd>Shift</kbd><span>Correr</span></div>
+<div class="k"><kbd>R</kbd><span>Negarse a atender al cliente</span></div><div class="k"><kbd>C</kbd><span>Mostrar u ocultar la comanda</span></div>
+<div class="k"><kbd>Clic + arrastrar</kbd><span>Cortar la carne y echar la salsa</span></div><div class="k"><kbd>N</kbd><span>Libreta de notas</span></div>
+<div class="k"><kbd>Esc</kbd><span>Pausa · salir de las cámaras</span></div><div class="k"><kbd>F11</kbd><span>Pantalla completa (versión Windows)</span></div></div></div>
+<div class="pane" id="mv"><div class="keys">
+<div class="k"><kbd>◐</kbd><span>Joystick izquierdo: moverse</span></div><div class="k"><kbd>☝</kbd><span>Desliza el dedo por la derecha: mirar</span></div>
+<div class="k"><kbd>ACTUAR</kbd><span>Interactuar, coger, servir</span></div><div class="k"><kbd>⇧</kbd><span>Correr</span></div>
+<div class="k"><kbd>✋</kbd><span>Negarse a atender al cliente</span></div><div class="k"><kbd>☰</kbd><span>Libreta de notas</span></div>
+<div class="k"><kbd>Arrastrar</kbd><span>Cortar la carne (de arriba abajo) y echar la salsa (de lado a lado)</span></div><div class="k"><kbd>II</kbd><span>Pausa</span></div></div>
+<p class="sub" style="margin:18px 0 0">Recomendado en horizontal. La app bloquea la orientación en paisaje.</p></div></div></section>
+
+<section id="descargas"><div class="wrap rv"><div class="eyebrow">Instalación</div><h2>Descarga <em>Kebab Anomalies</em></h2><p class="sub">Elige tu dispositivo. Las versiones de Android y Windows se generan automáticamente en GitHub Releases.</p>
+<div class="dl">
+<div class="dlc"><div class="ic">🤖</div><h3>Android</h3><a class="btn" data-a="Kebab-Anomalies.apk">⬇ Descargar APK</a><ul><li>Android 8.0 o superior</li><li>Modo horizontal · pantalla completa</li></ul><small>Instalar: abre el APK y permite «orígenes desconocidos» para tu navegador o gestor de archivos.</small></div>
+<div class="dlc"><div class="ic">🪟</div><h3>Windows</h3><a class="btn" data-a="Kebab-Anomalies-Setup.exe">⬇ Instalador .exe</a><a class="btn ghost" data-a="Kebab-Anomalies-Portable.exe" style="font-size:14px;padding:10px 18px">Versión portable</a><ul><li>Windows 10 / 11 · 64 bits</li><li>Teclado y ratón</li></ul><small>Si SmartScreen avisa, pulsa «Más información» → «Ejecutar de todas formas».</small></div>
+<div class="dlc"><div class="ic">🌐</div><h3>Navegador</h3><a class="btn" href="play">▶ Jugar ahora</a><ul><li>Chrome, Edge, Firefox, Safari</li><li>Sin instalar nada</li></ul><small>Requiere WebGL. Mejor con auriculares y en pantalla completa.</small></div></div>
+<p class="sub" style="margin:26px 0 0;font-size:13px">Todas las descargas: <a id="relLink" href="#" style="color:var(--red)">GitHub Releases</a></p></div></section>
+
+<section id="inspiracion"><div class="wrap rv"><div class="eyebrow">Referencias</div><h2>Inspirado <em>en…</em></h2><p class="sub">Kebab Anomalies mezcla la vigilancia y el miedo de los juegos de cámaras con el dilema de decidir quién pasa. Es un homenaje, no está afiliado a ninguna de estas obras.</p>
+<div class="grid g3">
+<div class="card"><div class="ic">🐻</div><h3>Five Nights at Freddy's</h3><p>Turno de noche, cámaras de seguridad y la tensión de saber que algo se acerca.</p></div>
+<div class="card"><div class="ic">🛂</div><h3>Papers, Please</h3><p>Decidir a quién atender o rechazar según pistas que hay que aprender a leer.</p></div>
+<div class="card"><div class="ic">🚪</div><h3>The Exit 8 y juegos de anomalías</h3><p>Detectar lo que no encaja en un lugar cotidiano antes de que sea tarde.</p></div>
+<div class="card"><div class="ic">🌆</div><h3>Los kebabs de madrugada</h3><p>La cultura de barrio español: luces de neón, tortillas calientes y clientes de todo tipo.</p></div>
+<div class="card"><div class="ic">🕯</div><h3>Terror liminal</h3><p>Espacios conocidos donde algo está ligeramente mal: fluorescentes, silencios y rincones vacíos.</p></div>
+<div class="card"><div class="ic">📼</div><h3>Estética found footage</h3><p>Imagen de cámara de seguridad, ruido de cinta, fechas y marcas de grabación.</p></div></div></div></section>
+
+<section id="comunidad"><div class="wrap rv"><div class="tt"><div class="ic">♪</div><div style="flex:1;min-width:240px"><div class="eyebrow">Comunidad</div><h3>Síguenos en TikTok</h3><p style="color:#b3a79c">Teasers, pistas del lore y novedades del desarrollo.</p></div><a class="btn" href="https://www.tiktok.com/@kebab.anomalies6" target="_blank" rel="noopener">@kebab.anomalies6</a></div></div></section>
+
+<section id="faq"><div class="wrap rv faq"><div class="eyebrow">Dudas</div><h2>Preguntas <em>frecuentes</em></h2>
+<details><summary>¿Es gratis?</summary><p>Sí. Puedes jugar en el navegador o instalar la versión de Android o Windows.</p></details>
+<details><summary>¿Necesita conexión a internet?</summary><p>No. Las versiones de Android y Windows incluyen todo el juego y funcionan sin conexión.</p></details>
+<details><summary>¿Se guarda mi partida?</summary><p>Sí, se guarda automáticamente en el dispositivo, junto con los finales que ya has visto.</p></details>
+<details><summary>El juego va lento, ¿qué hago?</summary><p>Baja la calidad gráfica en Ajustes. El juego ajusta la resolución automáticamente, pero en móviles antiguos conviene usar la calidad mínima.</p></details>
+<details><summary>¿Es apto para todos los públicos?</summary><p>Es un juego de terror psicológico con sustos y ambientación inquietante. No recomendado para menores sensibles.</p></details></div></section>
+
+<footer><div class="wrap"><b>KEBAB ANOMALIES</b><p style="margin-top:8px">© <span id="yr"></span> Kebab Anomalies · Juego de terror psicológico independiente</p><p style="margin-top:6px"><a href="https://www.tiktok.com/@kebab.anomalies6" target="_blank" rel="noopener">TikTok</a> · <a id="repoLink" href="#">GitHub</a></p></div></footer>
+
+<script>
+(()=>{const h=location.hostname,p=location.pathname.split('/')[1];let repo='https://github.com/ssorynx-spec/Kebab-anomalies';{const m=document.querySelector('meta[name=repo]');if(m&&m.content)repo=m.content}if(h.endsWith('.github.io'))repo='https://github.com/'+h.split('.')[0]+'/'+(p||h);
+document.querySelectorAll('[data-a]').forEach(a=>a.href=repo+'/releases/latest/download/'+a.dataset.a);
+document.getElementById('relLink').href=repo+'/releases';document.getElementById('repoLink').href=repo;document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.pane').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on')});
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e))})();
+</script>
+</body>
+</html>
